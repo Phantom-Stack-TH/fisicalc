@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisiCalc - Calculadora Interactiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 FisiCalc - Calculadora Interactiva</h1>
+            <p>Ejemplos basicos de Fisica Mecanica</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showLaw(1)">Primera Ley</button>
+            <button class="tab-btn" onclick="showLaw(2)">Segunda Ley</button>
+            <button class="tab-btn" onclick="showLaw(3)">Tercera Ley</button>
+            <button class="tab-btn" onclick="showLaw(4)">Colisión</button>
+            <button class="tab-btn" onclick="showLaw(5)">Torque</button>
+        </nav>
+
+        <!-- Primera Ley de Newton -->
+        <div id="law1" class="law-section active">
+            <h2>Primera Ley - Ley de Inercia</h2>
+            <div class="explanation">
+                <p><strong>Enunciado:</strong> Un objeto en reposo permanece en reposo, y un objeto en movimiento permanece en movimiento a velocidad constante, a menos que actúe sobre él una fuerza externa.</p>
+                <div class="formula">v = constante (cuando ΣF = 0)</div>
+            </div>
+            
+            <div class="calculator">
+                <h3>Simulación de Inercia</h3>
+                <div class="input-group">
+                    <label>Velocidad inicial (m/s):</label>
+                    <input type="number" id="v1" value="10" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Tiempo (s):</label>
+                    <input type="number" id="t1" value="5" step="0.1">
+                </div>
+                <button onclick="calculateLaw1()">Calcular</button>
+                <p class="animation-hint">💡 Haz clic en la animación para pausar/reanudar</p>
+                <div id="result1" class="result"></div>
+                <div class="animation" id="animation1">
+                    <div class="direction-indicator" id="direction1">→ Derecha</div>
+                    <div class="object" id="object1">📦</div>
+                    <div class="velocity-vector" id="vector1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Segunda Ley de Newton -->
+        <div id="law2" class="law-section">
+            <h2>Segunda Ley - F = ma</h2>
+            <div class="explanation">
+                <p><strong>Enunciado:</strong> La fuerza neta aplicada a un objeto es igual al producto de su masa por su aceleración.</p>
+                <div class="formula">F = m × a</div>
+            </div>
+            
+            <div class="calculator">
+                <h3>Calculadora F = ma</h3>
+                <div class="input-group">
+                    <label>Masa (kg):</label>
+                    <input type="number" id="mass" value="10" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Aceleración (m/s²):</label>
+                    <input type="number" id="acceleration" value="2" step="0.1">
+                </div>
+                <button onclick="calculateLaw2()">Calcular Fuerza</button>
+                <p class="animation-hint">💡 Haz clic en la animación para pausar/reanudar</p>
+                <div id="result2" class="result"></div>
+                <div class="animation" id="animation2">
+                    <div class="direction-indicator" id="direction2">→ Aceleración</div>
+                    <div class="object" id="object2">🚗</div>
+                    <div class="force-arrow" id="arrow2">→</div>
+                    <div class="velocity-vector" id="vector2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tercera Ley de Newton -->
+        <div id="law3" class="law-section">
+            <h2>Tercera Ley - Acción y Reacción</h2>
+            <div class="explanation">
+                <p><strong>Enunciado:</strong> Por cada acción hay una reacción igual y opuesta.</p>
+                <div class="formula">F₁ = -F₂</div>
+            </div>
+            
+            <div class="calculator">
+                <h3>Simulación Acción-Reacción</h3>
+                <div class="input-group">
+                    <label>Fuerza aplicada (N):</label>
+                    <input type="number" id="force3" value="100" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Masa objeto 1 (kg):</label>
+                    <input type="number" id="mass1" value="5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Masa objeto 2 (kg):</label>
+                    <input type="number" id="mass2" value="10" step="0.1">
+                </div>
+                <button onclick="calculateLaw3()">Calcular</button>
+                <p class="animation-hint">💡 Haz clic en la animación para pausar/reanudar</p>
+                <div id="result3" class="result"></div>
+                <div class="animation" id="animation3">
+                    <div class="object" id="objectA">🔴</div>
+                    <div class="object" id="objectB">🔵</div>
+                    <div class="force-arrows">
+                        <span class="arrow-left">←</span>
+                        <span class="arrow-right">→</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Colisión -->
+        <div id="law4" class="law-section">
+            <h2>Colisión - Conservación del Momento</h2>
+            <div class="explanation">
+                <p><strong>Enunciado:</strong> En una colisión, el momento total del sistema se conserva (en ausencia de fuerzas externas).</p>
+                <div class="formula">m₁v₁ᵢ + m₂v₂ᵢ = m₁v₁f + m₂v₂f</div>
+            </div>
+            
+            <div class="calculator">
+                <h3>Calculadora de Colisión Elástica</h3>
+                <div class="input-group">
+                    <label>Masa objeto 1 (kg):</label>
+                    <input type="number" id="m1" value="5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Velocidad inicial objeto 1 (m/s):</label>
+                    <input type="number" id="v1i" value="10" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Masa objeto 2 (kg):</label>
+                    <input type="number" id="m2" value="3" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Velocidad inicial objeto 2 (m/s):</label>
+                    <input type="number" id="v2i" value="0" step="0.1">
+                </div>
+                <button onclick="calculateCollision()">Calcular Colisión</button>
+                <p class="animation-hint">💡 Haz clic en la animación para pausar/reanudar</p>
+                <div id="result4" class="result"></div>
+                <div class="animation" id="animation4">
+                    <div class="direction-indicator" id="direction4">Colisión</div>
+                    <div class="object" id="ball1">🔴</div>
+                    <div class="object" id="ball2">🔵</div>
+                    <div class="velocity-vector" id="vector4a"></div>
+                    <div class="velocity-vector" id="vector4b"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Torque -->
+        <div id="law5" class="law-section">
+            <h2>Torque - Momento de Fuerza</h2>
+            <div class="explanation">
+                <p><strong>Enunciado:</strong> El torque es el producto de la fuerza aplicada por la distancia perpendicular al eje de rotación.</p>
+                <div class="formula">τ = F × r × sin(θ)</div>
+            </div>
+            
+            <div class="calculator">
+                <h3>Calculadora de Torque</h3>
+                <div class="input-group">
+                    <label>Fuerza aplicada (N):</label>
+                    <input type="number" id="force" value="50" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Distancia al eje (ángulo 90°) (m):</label>
+                    <input type="number" id="distance" value="2" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Ángulo de aplicación (°):</label>
+                    <input type="number" id="angle" value="90" step="1" min="0" max="180">
+                </div>
+                <button onclick="calculateTorque()">Calcular Torque</button>
+                <p class="animation-hint">💡 Haz clic en la animación para pausar/reanudar</p>
+                <div id="result5" class="result"></div>
+                <div class="animation" id="animation5">
+                    <div class="torque-container">
+                        <div class="rotation-indicator" id="rotationIndicator">↻</div>
+                        <div class="pivot-point">⚫</div>
+                        <div class="rotating-arm" id="rotatingArm">
+                            <div class="arm-line"></div>
+                            <div class="force-vector" id="forceVector">➡️</div>
+                            <div class="distance-marker">r</div>
+                        </div>
+                        <div class="angle-arc" id="angleArc"></div>
+                        <div class="torque-arrow" id="torqueArrow">↻</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Universidad Simón Bolívar - Barranquilla</strong></p>
+            <p>Autores: Moisés Guzmán y Sebastián Camargo</p>
+            <p>Expo100 - 2025</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
